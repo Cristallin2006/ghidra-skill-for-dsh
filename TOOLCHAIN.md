@@ -123,7 +123,7 @@ DSH 已迁移一套到 WSL Ubuntu（root），Windows 侧原样保留。skill �
 
 | 类别 | Windows | WSL/Linux |
 |---|---|---|
-| Node / dsh | `C:\Program Files\nodejs`（npm 全局） | `/opt/node24`（v24.21.0，npmmirror 手动解包，软链 /usr/local/bin），dsh 0.1.5-rc.2 |
+| Node / dsh | `C:\Program Files\nodejs`（npm 全局） | `/opt/node24`（v24.22.3，npmmirror 手动解包，软链 /usr/local/bin），dsh 0.3.0-rc.4 |
 | dsh 配置 | `C:\Users\Lenovo\.dsh` | `/root/.dsh`（skills+settings+credentials 已拷；sessions/plugins 不带） |
 | Ghidra | `C:\t001s\ghidra_12.1.3_PUBLIC...` | `/opt/ghidra`（同一份目录拷入 ext4，882M） |
 | JDK | `C:\Java`（Java 25） | `/usr/lib/jvm/java-21-openjdk-amd64`（apt openjdk-21-jdk-headless） |

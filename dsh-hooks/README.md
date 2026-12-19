@@ -2,8 +2,10 @@
 
 解决「AI 自由逆向时不遵守 skill 准则」：catalog 只注入 description，SKILL.md 正文和
 ghidra-core §1 铁律不在上下文里，文字纪律无强制力（chal session 实证：纪律卡注入了、
-skill 加载了、规则能逐条背出，仍违反 9 条）。本目录用 dsh 内置的
-`@deepseek-ai/dsh-hooks-claude-code` 桥（Claude Code 格式 hooks）把关键纪律变成机械门。
+skill 加载了、规则能逐条背出，仍违反 9 条）。本目录用 DSH 0.3 的
+`@deepseek-ai/dsh-hooks-claude-code` 桥（Claude Code 格式 hooks）把关键纪律变成机械门。桥接包是可选安装的官方包，需要按下面步骤安装并挂载。
+
+DSH 0.3 的会话日志为 `session.v4.jsonl.zstd`；`stop_check.py` 优先读取 v4，并兼容历史 v3 与未压缩导出。
 
 ## 组成
 
@@ -30,9 +32,15 @@ dsh-hook-protocol 对纯 `[A-Za-z0-9_|]` 模式走 `split("|").includes(query)` 
 session 里零 `hook/invoked` 记录）。matcher 必须写全：`Pwsh|pwsh|Bash|bash`、
 `Write|write`。Windows 侧工具名是 `Pwsh`（大写），旧配置只在 Windows 生效过。
 
-## 安装（Windows）
+## 安装（DSH 0.3，Windows/WSL）
 
-`~/.dsh/profiles/web/cordis.patch.yml` 末尾的 `[]` 替换为：
+先按当前 DSH 版本安装桥接包（profile 不自动装 peer）：
+
+```bash
+dsh plugin --profile web add @deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.4 @deepseek-ai/dsh-hook-protocol@0.3.0-rc.4
+```
+
+然后在 `~/.dsh/profiles/web/cordis.patch.yml` 现有用户层列表中插入以下条目（不要覆盖已有条目）：
 
 ```yaml
 - insert:
@@ -82,5 +90,5 @@ WSL 侧路径改为 `/root/.dsh/hooks/...`，hooks.json 里命令的 `python` �
 ## 设计边界
 
 - 防惯性直读/惯性堆脚本，不防蓄意绕过（命令写进脚本文件即可绕过；绕过会在台账缺失上留痕）
-- 不改 dsh 本体、不动 profile 的 package.json（2026-09 双拷贝崩溃事故的教训）
+- 不改 dsh 本体；桥接包通过 DSH 的 `dsh plugin --profile ... add` 安装，不手动编辑 profile 的 package.json（2026-09 双拷贝崩溃事故的教训）
 - gate_churn 是速度坎不是墙：落一条 stuck 即放行；此后每 8 个脚本需要一次台账接触（任一条目）续额度——目的是逼台账接触成为节奏，不是禁止迭代

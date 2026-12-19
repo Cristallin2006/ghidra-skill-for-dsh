@@ -12,7 +12,7 @@
 
 ## DSH 対応バージョン
 
-本リポジトリは初代の独立 skill ファミリーで、**DSH 0.1.5-rc.2** に対応します。今回の更新は、後続の ctfmod で蓄積した reverse と pwn の知識を原設計(1 つの ghidra-core 基盤 + 8 シナリオ + 機械ゲート + 任意 hooks)へ戻すもので、現在の DSH プラグインバンドルには移行しません。
+本リポジトリは初代の独立 skill ファミリーで、**DSH 0.3.0-rc.4**(公式の最新ソース `9e7a095`; 現在の **0.3.0-rc.3** も検証済み)に対応します。技能は DSH の `skill-filesystem` が `~/.dsh/skills/` またはプロジェクトの `.dsh/skills/` から直接検出します。本リポジトリは独立した skill 形態を保ち、CTF-mode プラグインに依存しません。今回の更新は、後続の ctfmod で蓄積した reverse と pwn の知識を原設計(1 つの ghidra-core 基盤 + 8 シナリオ + 機械ゲート + 任意 hooks)へ戻すものです。
 
 [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh)(DeepSeek Harness)向けリバースエンジニアリング agent skill ファミリー:Ghidra 12.x ヘッドレス常駐デーモン(約 0.2 秒/コマンド、Jython/GUI/MCP 不要)+ 8 シナリオの方法論。CTF リバース、crackme、マルウェアトリアージ、脆弱性プレスクリーニング、バイナリ悪用(pwn)、pcap フォレンジック、APK 解析をカバー。
 
@@ -58,7 +58,7 @@
 
 ## インストール
 
-0. **dsh Skill マーケットからインストール**:マーケットソースにリポジトリ URL + git 参照 `v0.10.0` を指定(8 シナリオすべてを収録;[Release ページ](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)参照);手動インストールは以下:
+0. **DSH 0.3 インストール**:9 つのディレクトリを `~/.dsh/skills/`(ユーザー単位)またはプロジェクトの `.dsh/skills/` にコピーします。DSH 0.3.0-rc.4 の `skill-filesystem` が直接検出します。旧 `Skill マーケット` の `v0.9-market` タグは旧 DSH 用として保持します。現行版は [Release ページ](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.11.0) を参照してください。
 1. 9 つのディレクトリを `~/.dsh/skills/` にコピー(pwn-exploit / traffic-analysis / android-re は独立して省略可能;pwn-exploit の exp 実行は WSL ツールチェーンに依存、TOOLCHAIN.md 参照)
 2. エンジン venv(Python ≥ 3.11)を作成し editable インストール:
    ```bash
@@ -95,7 +95,7 @@ python "$SK/rpc_driver.py" version-track old.exe new.exe --changed-only
 
 ## 規律強制層(dsh-hooks/、オプション)
 
-catalog は skill の description しか注入しない —— SKILL.md 本文と鉄則はコンテキストにない。「AI が skill 規範を守らない」は多くこれに起因する。`dsh-hooks/` は dsh 内蔵の hooks-claude-code ブリッジで主要規律を機械ゲート化:
+catalog は skill の description しか注入しない —— SKILL.md 本文と鉄則はコンテキストにない。「AI が skill 規範を守らない」は多くこれに起因する。`dsh-hooks/` は DSH 0.3 の `@deepseek-ai/dsh-hooks-claude-code` ブリッジで主要規律を機械ゲート化します。ブリッジは任意インストールの公式パッケージで、事前にインストールしてマウントする必要があります(コマンドは `dsh-hooks/README.md` 参照):
 
 - **SessionStart/SubagentStart**:セッション作成時に圧縮版規律カード(10 条)を注入(agent が自発的に SKILL.md を読むことに依存しない)
 - **PreToolUse(Pwsh|Bash)**:`gate_sample.py` が**台帳なしサンプル**への解析系直読(xxd/strings/objdump…)を exit 2 でブロックしフロー指引を提示(台帳作成後に放行、pcap ヘッダ修復等の合法な開始は免除);`gate_explore.py` が heredoc/cat 落盤式探索を溶断 —— angr 禁止項(フレームスロット/エミュレーション証拠なしにシンボリック実行禁止)、Cython 前置、変種列挙溶断(model_diff.py を直示)、30 分 ≥25 回探索かつ stuck ゼロで強制記帳;`gate_longrun.py` は長時間タスクのディスク出力を強制
@@ -103,7 +103,7 @@ catalog は skill の description しか注入しない —— SKILL.md 本文�
 - **PreToolUse(Write)**:`gate_churn.py` フィッティング溶断 —— ディレクトリ 24 時間 ≥8 個の .py かつ活動台帳 stuck ゼロ → stuck 記帳または z3/emulate への昇格を強制。**再発火型**:台帳への 1 接触で 8 スクリプト分の枠、使い切ると再溶断(判例 116cdc04:旧版は stuck 1 回の記帳で永久放行、その後 20+ スクリプト無遮断)
 - **Stop**:`stop_check.py` 收尾照合(既定有効、セッション帰属判定)—— 当セッションの台帳に observe あり後続なし / flag 結論に program_accept 欠落 / open hypothesis 存在 → deny で照合強制
 
-インストール:`dsh-hooks/` を `~/.dsh/hooks/` にコピーし、profile の `cordis.patch.yml` に hooks-claude-code マウント項目を挿入(完全な YAML とトラブルシューティング/ロールバックは `dsh-hooks/README.md`)。変更は **dsh サービス再起動 + 新規セッション**で有効化。
+インストール:`dsh plugin --profile web add` で `@deepseek-ai/dsh-hooks-claude-code` と `@deepseek-ai/dsh-hook-protocol` をインストール(現在の DSH に対応するバージョン)、`dsh-hooks/` を `~/.dsh/hooks/` にコピーし、profile の `cordis.patch.yml` にマウント項目を挿入(完全な YAML/トラブルシューティング/ロールバックは `dsh-hooks/README.md`)。変更は **dsh サービス再起動 + 新規セッション**で有効化。
 
 ## ライセンスと謝辞
 

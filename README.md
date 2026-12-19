@@ -12,7 +12,7 @@
 
 ## DSH 适配版本
 
-本仓库是初代独立 skill 家族，适配 **DSH 0.1.5-rc.2**。本次版本升级把后续 ctfmod 中积累的逆向与 pwn 知识回流到原版设计（1 个 ghidra-core 底座 + 8 场景 + 机械闸门 + 可选 hooks），不迁移为当前 DSH 的插件 bundle。
+本仓库是初代独立 skill 家族，适配 **DSH 0.3.0-rc.4**（官方最新源码 `9e7a095`；当前安装的 **0.3.0-rc.3** 亦已验证）。技能由 DSH 的 `skill-filesystem` 从 `~/.dsh/skills/` 或项目 `.dsh/skills/` 直接发现；本仓库保持独立 skill 形态，不依赖 CTF-mode 插件。本次版本升级把后续 ctfmod 中积累的逆向与 pwn 知识回流到原版设计（1 个 ghidra-core 底座 + 8 场景 + 机械闸门 + 可选 hooks）。
 
 面向 [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh)（DeepSeek Harness）的逆向工程 agent skill 家族：Ghidra 12.x headless 常驻 daemon（~0.2s/命令，无 Jython/GUI/MCP 依赖）+ 八场景方法论。覆盖 CTF 逆向、crackme、恶意样本分诊、漏洞预筛、二进制利用（pwn）、pcap 取证、APK 分析。
 
@@ -60,7 +60,7 @@ Reverse-engineering agent skills for dsh: a Ghidra headless RPC daemon (vendored
 
 ## 安装
 
-0. **作为 dsh Skill 市场安装**：市场源填仓库地址 + git 引用 `v0.10.0`（含 8 场景；见 [Release 页](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)）；手动安装走下面：
+0. **DSH 0.3 安装**：把九个目录复制到 `~/.dsh/skills/`（用户级）或项目的 `.dsh/skills/`；DSH 0.3.0-rc.4 的 `skill-filesystem` 会直接发现它们。旧版 `Skill 市场` 的 `v0.9-market` 标签只保留给旧 DSH；当前版本见 [Release 页](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.11.0)。
 1. 九个目录拷到 `~/.dsh/skills/`（pwn-exploit / traffic-analysis / android-re 独立可选；pwn-exploit 的 exp 执行依赖 WSL 工具链，见 TOOLCHAIN.md）
 2. 建引擎 venv（Python ≥ 3.11）并 editable 安装引擎：
    ```bash
@@ -97,7 +97,7 @@ python "$SK/rpc_driver.py" version-track old.exe new.exe --changed-only
 
 ## 准则强制层（dsh-hooks/，可选）
 
-catalog 只注入 skill 的 description，SKILL.md 正文和铁律不在上下文里——"AI 不遵守 skill 准则"多源于此。`dsh-hooks/` 用 dsh 内置的 hooks-claude-code 桥把关键纪律变成机械门：
+catalog 只注入 skill 的 description，SKILL.md 正文和铁律不在上下文里——"AI 不遵守 skill 准则"多源于此。`dsh-hooks/` 用 DSH 0.3 的 `@deepseek-ai/dsh-hooks-claude-code` 桥把关键纪律变成机械门；该桥是可选官方包，需先安装并挂载（命令见 `dsh-hooks/README.md`）：
 
 - **SessionStart/SubagentStart**：会话创建即注入压缩版纪律卡（10 条，不依赖 agent 自觉读 SKILL.md）
 - **PreToolUse（Pwsh|Bash）**：`gate_sample.py` 对**无台账样本**的分析类直读（xxd/strings/objdump…）exit 2 阻断并给出流程指引（建台账后放行，pcap 修头等合法开局已豁免）；`gate_explore.py` 熔断 heredoc/cat 落盘式探索——angr 禁项（无帧槽位/仿真证据不许上符号执行）、Cython 前置、变体枚举熔断（直指 model_diff.py）、30min ≥25 次探索且零 stuck 强制落账；`gate_longrun.py` 长任务强制落盘
@@ -105,7 +105,7 @@ catalog 只注入 skill 的 description，SKILL.md 正文和铁律不在上下�
 - **PreToolUse（Write）**：`gate_churn.py` 拟合熔断——目录 24h ≥8 个 .py 且活跃台账零 stuck → 逼 stuck 落账或升级 z3/emulate；**可重触发**：一次台账接触换 8 个脚本额度，用尽重新熔断（判例 116cdc04：stuck 落账一次后旧版永久放行，之后又堆 20+ 脚本）
 - **Stop**：`stop_check.py` 收尾核对（默认启用，会话归属判定）——本会话台账有 observe 无下文 / flag 结论缺 program_accept / 存在 open hypothesis → deny 强制核对
 
-安装：`dsh-hooks/` 拷到 `~/.dsh/hooks/`，在 profile 的 `cordis.patch.yml` 插入 hooks-claude-code 挂载条目（完整 YAML 与排障回滚见 `dsh-hooks/README.md`）。改动需**重启 dsh 服务 + 新开会话**生效。
+安装：先用 `dsh plugin --profile web add` 安装 `@deepseek-ai/dsh-hooks-claude-code` 与 `@deepseek-ai/dsh-hook-protocol`（版本与当前 DSH 对齐），把 `dsh-hooks/` 拷到 `~/.dsh/hooks/`，再在 profile 的 `cordis.patch.yml` 插入挂载条目（完整 YAML、排障与回滚见 `dsh-hooks/README.md`）。改动需**重启 dsh 服务 + 新开会话**生效。
 
 ## 许可与致谢
 

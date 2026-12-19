@@ -32,9 +32,10 @@ v1 的 12h 时间窗只治了「历史会话」，治不了「并发会话」。
 Stop payload 里唯一可用的身份是 session_id（transcript_path 在本桥里恒为空串，
 见 dsh-hooks-claude-code 的 base()）。所以从会话自己的日志反推归属：
 
-  解码 <DSH_HOME>/sessions/*/<session_id>/session.v3.jsonl.zstd（追加式的**多帧**
-  zstd，Python 3.12 无 stdlib zstd，走 ctypes 调 libzstd 的流式 decodeStream，
-  天然支持帧拼接；同时兼容未压缩的 session.v3.jsonl 导出格式），
+  解码 <DSH_HOME>/sessions/*/<session_id>/session.v4.jsonl.zstd（DSH 0.3 当前
+  会话格式，追加式**多帧** zstd，Python 3.12 无 stdlib zstd，走 ctypes 调 libzstd
+  的流式 decodeStream，天然支持帧拼接；同时兼容 session.v3 历史会话与未压缩的
+  session.v4/v3.jsonl 导出格式），
   取所有 tool/call 的 arguments.command，逐条 shell 语句判定：
 
     语句内出现 ledger.py + **写子命令**（observe/conclude/anomaly/resolve/
@@ -185,7 +186,8 @@ def session_log(session_id: str):
     if not sessions.is_dir():
         return None
     try:
-        for name in ("session.v3.jsonl.zstd", "session.v3.jsonl"):
+        for name in ("session.v4.jsonl.zstd", "session.v4.jsonl",
+                     "session.v3.jsonl.zstd", "session.v3.jsonl"):
             for p in sessions.glob("*/" + session_id + "/" + name):
                 if p.is_file():
                     return p

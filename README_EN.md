@@ -12,7 +12,7 @@
 
 ## DSH compatibility
 
-This is the first-generation standalone skill family, adapted to **DSH 0.1.5-rc.2**. This version backports reverse and pwn knowledge from the later ctfmod work into the original design (one ghidra-core base + eight scenarios + mechanical gates + optional hooks) and is not converted into the current DSH plugin bundle.
+This is the first-generation standalone skill family, adapted to **DSH 0.3.0-rc.4** (latest official source `9e7a095`; the current **0.3.0-rc.3** installation is also verified). DSH's `skill-filesystem` discovers the skills directly from `~/.dsh/skills/` or a project's `.dsh/skills/`; the repository remains a standalone skill family and does not depend on the CTF-mode plugin. This version backports reverse and pwn knowledge from the later ctfmod work into the original design (one ghidra-core base + eight scenarios + mechanical gates + optional hooks).
 
 A reverse-engineering agent skill family for [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh) (DeepSeek Harness): a Ghidra 12.x headless resident daemon (~0.2s/command, no Jython/GUI/MCP dependency) plus eight scenario methodologies. Covers CTF reverse engineering, crackmes, malware triage, vulnerability pre-screening, binary exploitation (pwn), pcap forensics, and APK analysis.
 
@@ -58,7 +58,7 @@ Boundary rule: executable code lives in core, scenario skills carry methodology 
 
 ## Installation
 
-0. **Install via the dsh Skill market**: set the market source to this repo URL + git ref `v0.10.0` (includes all eight scenarios; see the [Release page](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)); for manual install continue below:
+0. **DSH 0.3 installation**: copy the nine directories to `~/.dsh/skills/` (user scope) or a project's `.dsh/skills/`; DSH 0.3.0-rc.4's `skill-filesystem` discovers them directly. The old `v0.9-market` Skill-market tag is retained for older DSH versions; see the [Release page](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.11.0) for the current version.
 1. Copy the nine directories to `~/.dsh/skills/` (pwn-exploit / traffic-analysis / android-re are independently optional; pwn-exploit's exploit execution depends on the WSL toolchain, see TOOLCHAIN.md)
 2. Create the engine venv (Python ≥ 3.11) and editable-install the engine:
    ```bash
@@ -95,7 +95,7 @@ An `@absolute-path` as the first argument = full JSON written to disk; write ope
 
 ## Discipline Enforcement Layer (dsh-hooks/, optional)
 
-The catalog injects only skill descriptions — SKILL.md bodies and iron rules are not in context, which is where "AI doesn't follow skill rules" usually comes from. `dsh-hooks/` turns key discipline into mechanical gates via dsh's built-in hooks-claude-code bridge:
+The catalog injects only skill descriptions — SKILL.md bodies and iron rules are not in context, which is where "AI doesn't follow skill rules" usually comes from. `dsh-hooks/` turns key discipline into mechanical gates via DSH 0.3's `@deepseek-ai/dsh-hooks-claude-code` bridge; the bridge is an optional official package that must be installed and mounted (see `dsh-hooks/README.md`):
 
 - **SessionStart/SubagentStart**: injects a compressed discipline card (10 items) at session creation — no reliance on the agent voluntarily reading SKILL.md
 - **PreToolUse (Pwsh|Bash)**: `gate_sample.py` blocks (exit 2) analysis-type direct reads (xxd/strings/objdump…) of **ledger-less samples**, with workflow guidance (allowed after creating the ledger; legitimate openings like pcap header repair are exempted); `gate_explore.py` fuses heredoc/cat-to-disk exploration — angr ban (no symbolic execution without frame-slot/emulation evidence), Cython prerequisites, variant-enumeration fuse (points straight at model_diff.py), forced stuck booking after ≥25 explorations in 30 min with zero stuck entries; `gate_longrun.py` forces long tasks to disk
@@ -103,7 +103,7 @@ The catalog injects only skill descriptions — SKILL.md bodies and iron rules a
 - **PreToolUse (Write)**: `gate_churn.py` fitting fuse — ≥8 .py files in a directory within 24h with zero stuck in the active ledger → forces stuck booking or escalation to z3/emulate; **re-arming**: each ledger touch buys 8 more scripts before the fuse fires again (case 116cdc04: after one stuck entry the old version stayed open while 20+ more scripts piled up)
 - **Stop**: `stop_check.py` final check (enabled by default, session attribution) — ledger has observe but no follow-up / flag conclusion missing program_accept / open hypothesis exists → deny and force review
 
-Install: copy `dsh-hooks/` to `~/.dsh/hooks/`, insert the hooks-claude-code mount entry into the profile's `cordis.patch.yml` (full YAML and troubleshooting/rollback in `dsh-hooks/README.md`). Changes require **restarting the dsh service + starting a new session** to take effect.
+Install: install `@deepseek-ai/dsh-hooks-claude-code` and `@deepseek-ai/dsh-hook-protocol` with `dsh plugin --profile web add` (match the installed DSH version), copy `dsh-hooks/` to `~/.dsh/hooks/`, then add the mount entry to the profile's `cordis.patch.yml` (full YAML, troubleshooting and rollback in `dsh-hooks/README.md`). Changes require **restarting the dsh service + starting a new session** to take effect.
 
 ## License & Acknowledgements
 
