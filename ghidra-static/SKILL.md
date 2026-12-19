@@ -78,4 +78,14 @@ RPC="$HOME/Desktop/src/ghidra-bridge/ghidra-rpc-venv/Scripts"  # ghidra-rpc CLI
 | `references/cpp-binary.md` | C++ 样本：vtable/RTTI 恢复、this 指针类型化、STL 噪声过滤、MFC 消息映射 |
 | `references/classic-crypto.md` | 认出算法后的求逆执行：换表 base64/RC4/TEA 手撕、流水线求逆纪律（识别归 ghidra-core crypto-ident.md） |
 | `references/decompiler-pitfalls.md` | 要引用伪码下结论前：L0-L3 信任模型、反编译器失败模式表、五阶段流水线、质量门 6 条（decomp_lint.py 体检先行） |
+| `references/elf-loader-slack-iframe.md` | 静态代码缺失、加载期重定位/段间隙异常、入口前后行为不一致：RELA/COPY/IFUNC/RELATIVE 链、入口前改写与加载期反调试 |
+| `references/core-evidence.md` | 明确正在解释的对象、输入和证据约定；静态结论与程序/平台接受分开 |
+| `references/data-driven-recovery.md` | 固定输出、未知数据表或代码/数据关系不清，需要区分布局、恢复假设和验证 |
+| `references/transform-pipelines.md` | 数据布局已明确且有有限变换假设，需要求逆、约束搜索、等价去重或解释无命中 |
+| `references/exception-control-flow.md` | 异常/信号处理器、UD2/非法指令、反编译器 non-returning 或 dead-code 结论可疑 |
+| `references/windows-exception-flow.md` | PE 异常控制流：SEH/UNWIND、异常分发与静态控制流恢复的适用边界 |
+| `references/x86-edge-semantics.md` | 指令/标志位/异常等机器语义边缘情况；伪码与真实字节行为可能不一致时 |
+| `references/pcode-width-contracts.md` | 伪码出现截断、溢出、符号扩展或位宽疑问时核对 P-code 语义 |
+| `references/vm-state-inversion.md` | VM 指令位宽、副作用、就地读写版本、容器选择或可逆条件影响当前结论 |
+| `references/nginx-module-analysis.md` | nginx 模块注册、配置回调、真实请求 handler、master/worker/request 对象生命周期 |
 | （已迁移） | 漏洞定位完成、要写 exp 时 → 转 **`pwn-exploit`** 场景 skill（`pwn-exploit/references/basic-chain.md`：checksec 打法树/ROP/libc 泄露/pwntools 骨架，WSL 工具链） |

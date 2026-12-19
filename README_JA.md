@@ -10,6 +10,10 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL-lightgrey)](TOOLCHAIN.md)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](TOOLCHAIN.md)
 
+## DSH 対応バージョン
+
+本リポジトリは初代の独立 skill ファミリーで、**DSH 0.1.5-rc.2** に対応します。今回の更新は、後続の ctfmod で蓄積した reverse と pwn の知識を原設計(1 つの ghidra-core 基盤 + 8 シナリオ + 機械ゲート + 任意 hooks)へ戻すもので、現在の DSH プラグインバンドルには移行しません。
+
 [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh)(DeepSeek Harness)向けリバースエンジニアリング agent skill ファミリー:Ghidra 12.x ヘッドレス常駐デーモン(約 0.2 秒/コマンド、Jython/GUI/MCP 不要)+ 8 シナリオの方法論。CTF リバース、crackme、マルウェアトリアージ、脆弱性プレスクリーニング、バイナリ悪用(pwn)、pcap フォレンジック、APK 解析をカバー。
 
 ## 実測パフォーマンス
@@ -54,7 +58,7 @@
 
 ## インストール
 
-0. **dsh Skill マーケットからインストール**:マーケットソースにリポジトリ URL + git 参照 `v0.9-market` を指定(収録版、実測中の pwn-exploit は未同梱;[Release ページ](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.9-market)参照);手動インストールは以下:
+0. **dsh Skill マーケットからインストール**:マーケットソースにリポジトリ URL + git 参照 `v0.10.0` を指定(8 シナリオすべてを収録;[Release ページ](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)参照);手動インストールは以下:
 1. 9 つのディレクトリを `~/.dsh/skills/` にコピー(pwn-exploit / traffic-analysis / android-re は独立して省略可能;pwn-exploit の exp 実行は WSL ツールチェーンに依存、TOOLCHAIN.md 参照)
 2. エンジン venv(Python ≥ 3.11)を作成し editable インストール:
    ```bash

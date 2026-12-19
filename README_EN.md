@@ -10,6 +10,10 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL-lightgrey)](TOOLCHAIN.md)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](TOOLCHAIN.md)
 
+## DSH compatibility
+
+This is the first-generation standalone skill family, adapted to **DSH 0.1.5-rc.2**. This version backports reverse and pwn knowledge from the later ctfmod work into the original design (one ghidra-core base + eight scenarios + mechanical gates + optional hooks) and is not converted into the current DSH plugin bundle.
+
 A reverse-engineering agent skill family for [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh) (DeepSeek Harness): a Ghidra 12.x headless resident daemon (~0.2s/command, no Jython/GUI/MCP dependency) plus eight scenario methodologies. Covers CTF reverse engineering, crackmes, malware triage, vulnerability pre-screening, binary exploitation (pwn), pcap forensics, and APK analysis.
 
 ## Measured Performance
@@ -54,7 +58,7 @@ Boundary rule: executable code lives in core, scenario skills carry methodology 
 
 ## Installation
 
-0. **Install via the dsh Skill market**: set the market source to this repo URL + git ref `v0.9-market` (curated release, excludes the still-in-testing pwn-exploit; see the [Release page](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.9-market)); for manual install continue below:
+0. **Install via the dsh Skill market**: set the market source to this repo URL + git ref `v0.10.0` (includes all eight scenarios; see the [Release page](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)); for manual install continue below:
 1. Copy the nine directories to `~/.dsh/skills/` (pwn-exploit / traffic-analysis / android-re are independently optional; pwn-exploit's exploit execution depends on the WSL toolchain, see TOOLCHAIN.md)
 2. Create the engine venv (Python ≥ 3.11) and editable-install the engine:
    ```bash

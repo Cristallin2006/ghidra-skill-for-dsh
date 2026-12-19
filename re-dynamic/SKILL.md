@@ -132,3 +132,13 @@ oracle 搭不起来（缺 stub/反仿真/地址算不对）→ 按阶梯升，**
 |---|---|
 | `references/js-antidebug.md` | CTF web/misc 遇到混淆 JS / 浏览器反调试时（混淆分类、反调试四件套中和模板、Node vm 沙箱脱 eval 链） |
 | `references/js-env-rebuild.md` | JS 肯跑之后的下一步：补环境最小 stub、webpack 抠模块、Node 本地复现并对照浏览器输出 |
+| `references/function-oracle.md` | 用 qiling 构造函数级 oracle：参数/地址映射、rootfs/ABI、停止原因与 retval_valid；失败后按证据升级或换 harness |
+| `references/oracle-health.md` | 先证明原程序 oracle 真的运行：ELF/Wine 基线、正/反例、程序是否接受与是否存在分别核对 |
+| `references/state-fingerprint-oracle.md` | 已保存状态指纹/字段级差分、受限 CALL 副本实验与证据边界 |
+| `references/symbolic-model-checks.md` | 局部符号执行/等价性/分支查询；初始化、反例、UNSAT/UNKNOWN 的解释范围 |
+| `references/coverage-review.md` | 从局部观察走到全局负面结论之前，明确覆盖范围、替代路径与最小区分实验 |
+| `references/trap-trace-instruction-decrypt.md` | SIGTRAP 单步、自修改代码、状态相关校验、分层建模与约束恢复 |
+| `references/verification-decoy-triage.md` | 校验成功但无目标输出、多个成功条件/记录、白盒大表或 VM 旁路、强制成功与原程序不一致 |
+| `references/windows-debug-channel.md` | PE 原生异常、寄存器、栈快照、进程缓解与后端语义差异 |
+
+新增实验工具：`gdbkit.py`（gdb 插桩公共库）、`program_oracle.py`（同一目标的基线/正例/反例运行与哈希回执）、`local_bv_check.py`（局部位向量查询）、`patch_call.py`（受限 CALL 副本预览/生成）、`state_fingerprint_diff.py`（已保存状态字段差分）、`windows_debug.py` / `windows_oracle_receipt.py`（Windows x64 调试与观察回执）、`observation_receipt.py`（观察回执整理）、`nes_state_probe.py`（NES 状态探针）。均按各自 `--help`/参考卡使用；不自动运行目标或安装依赖。

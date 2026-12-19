@@ -10,6 +10,10 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20WSL-lightgrey)](TOOLCHAIN.md)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](TOOLCHAIN.md)
 
+## DSH 适配版本
+
+本仓库是初代独立 skill 家族，适配 **DSH 0.1.5-rc.2**。本次版本升级把后续 ctfmod 中积累的逆向与 pwn 知识回流到原版设计（1 个 ghidra-core 底座 + 8 场景 + 机械闸门 + 可选 hooks），不迁移为当前 DSH 的插件 bundle。
+
 面向 [dsh](https://www.npmjs.com/package/@deepseek-ai/dsh)（DeepSeek Harness）的逆向工程 agent skill 家族：Ghidra 12.x headless 常驻 daemon（~0.2s/命令，无 Jython/GUI/MCP 依赖）+ 八场景方法论。覆盖 CTF 逆向、crackme、恶意样本分诊、漏洞预筛、二进制利用（pwn）、pcap 取证、APK 分析。
 
 Reverse-engineering agent skills for dsh: a Ghidra headless RPC daemon (vendored [ghidra-rpc](https://github.com/cellebrite-labs/ghidra-rpc) + dsh patches) plus eight scenario skills — triage / unpack / static / vuln-audit / dynamic / pwn / traffic / android-re — for CTF reverse engineering, unpacking, malware triage, binary exploitation, pcap forensics and APK analysis.
@@ -56,7 +60,7 @@ Reverse-engineering agent skills for dsh: a Ghidra headless RPC daemon (vendored
 
 ## 安装
 
-0. **作为 dsh Skill 市场安装**：市场源填仓库地址 + git 引用 `v0.9-market`（收录版，不含尚在实测的 pwn-exploit；见 [Release 页](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.9-market)）；手动安装走下面：
+0. **作为 dsh Skill 市场安装**：市场源填仓库地址 + git 引用 `v0.10.0`（含 8 场景；见 [Release 页](https://github.com/Cristallin2006/ghidra-skill-for-dsh/releases/tag/v0.10.0)）；手动安装走下面：
 1. 九个目录拷到 `~/.dsh/skills/`（pwn-exploit / traffic-analysis / android-re 独立可选；pwn-exploit 的 exp 执行依赖 WSL 工具链，见 TOOLCHAIN.md）
 2. 建引擎 venv（Python ≥ 3.11）并 editable 安装引擎：
    ```bash

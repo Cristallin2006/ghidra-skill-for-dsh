@@ -49,3 +49,4 @@ RPC="$HOME/Desktop/src/ghidra-bridge/ghidra-rpc-venv/Scripts"  # ghidra-rpc CLI
 |---|---|
 | `references/vuln-patterns.md` | 漏洞模式检查项清单（识别信号/命令/判定标准/误报）——审计主文档 |
 | `references/patch-diff.md` | 有补丁前后两版二进制时：ghidriff/version-track 差分 → 根因反推 → PoC 思路（N-day） |
+| `references/fuzzing-harness-evidence.md` | 需要扩大输入探索时：harness 入口、有效覆盖、崩溃归因、缩减与可复现证据 |

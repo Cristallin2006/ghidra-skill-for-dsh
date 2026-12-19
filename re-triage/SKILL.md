@@ -111,3 +111,11 @@ python "$SK/rpc_driver.py" "@$HOME/.dsh/ghidra-workspace/out/sample.triage.json"
 | `references/pyc-bytecode.md` | pyc/PyInstaller 样本：magic→版本判定、反编译器选择矩阵、PyArmor 识别 |
 | `references/firmware.md` | 固件镜像：binwalk/熵判型、文件系统提取、ARM/MIPS 基址反推导入 Ghidra |
 | `references/ollvm-deobf.md` | OLLVM 混淆的工具级执行：选型决策表、手工 deflat、claripy 化简 |
+| `references/firmware-keymat-ota.md` | 多架构固件/OTA 升级包：分段自校验、派生材料、字节码/小 VM 与加密载荷；从校验链到实际消费者 |
+| `references/beam-artifacts.md` | BEAM/IFF、beam、ebin 或 Erlang/Elixir release：只读清点 chunk/原子/导入导出/LitT，不执行模块 |
+| `references/capability-evidence.md` | 能力规则命中、组合特征、作用域、未命中的解释与证据边界 |
+| `references/unity-runtime-fields.md` | Unity/Mono 程序集清单、实例字段与运行态字段定位 |
+| `references/unity-scene-exploration.md` | Unity/Mono 场景线索、运行时视点、视觉碎片与负面结论边界 |
+| `references/nes-state-analysis.md` | iNES：状态写点、单地址注入、帧步进与画面验证 |
+
+新增脚本：`scripts/beam_inventory.py`（BEAM 只读清点；从本 skill 目录运行，参数与边界见 `references/beam-artifacts.md`）。
